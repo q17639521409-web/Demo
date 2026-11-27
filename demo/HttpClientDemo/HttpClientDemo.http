@@ -1,0 +1,20 @@
+@HttpClientDemo_HostAddress = http://localhost:5289
+
+### 快捷 GET 请求指定 URL
+GET {{HttpClientDemo_HostAddress}}/api/forward/get?url=https://httpbin.org/get
+Accept: application/json
+
+### 发送自定义请求（支持 GET/POST/PUT/DELETE 等）
+POST {{HttpClientDemo_HostAddress}}/api/forward/send
+Content-Type: application/json
+
+{
+  "url": "https://httpbin.org/post",
+  "method": "POST",
+  "headers": {
+    "X-Custom-Header": "demo"
+  },
+  "body": "{\"name\":\"test\",\"value\":123}"
+}
+
+###

@@ -28,6 +28,10 @@ x86/
 [Tt]est[Rr]esult*/
 
 
+*.zip
+*.csv
+*.db
+
 # 在仓库根执行
 cat >> .gitignore <<'EOF'
 
@@ -44,3 +48,4 @@ demo/MyTool/bin
 demo/MyDemoApp/bin
 demo/MyTool/bin
 demo/WebServiceMvcApp/bin
+demo/MyTool/FileSearchCode/res/res_report_ees180.csv
