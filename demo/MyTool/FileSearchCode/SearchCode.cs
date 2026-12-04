@@ -180,7 +180,7 @@ namespace MyTool.FileSearchCode
         /// 关闭后：扫描过程中的 [任务启动] / [进入文件夹] / [!] 发现匹配 / [处理压缩包] / [报告导出] 等带时间戳的日志不再打印
         /// 注意：【搜索报告】汇总表、匹配明细、按文件/文件夹统计等最终报告内容不受此开关影响
         /// </summary>
-        public bool EnableConsoleLog { get; set; } = true;
+        public bool EnableConsoleLog { get; set; } = false;
     }
 
     /// <summary>
@@ -230,7 +230,7 @@ namespace MyTool.FileSearchCode
             int dirCount = allPaths.Count(p => Directory.Exists(p));
             int fileCount = allPaths.Count(p => File.Exists(p));
 
-            Log($"[任务启动] 开始搜索，共 {allPaths.Count} 个输入路径（文件夹 {dirCount} 个，文件 {fileCount} 个，无效 {allPaths.Count - dirCount - fileCount} 个）");
+            Log($"[任务启动] 开始搜索，共 {allPaths.Count} 个输入路径（文件夹 {dirCount} 个，文件 {fileCount} 个，无效 {allPaths.Count - dirCount - fileCount} 个）",true);
             Log($"[搜索条件] 文本=\"{options.SearchText}\"，忽略大小写={options.IgnoreCase}，正则={options.UseRegex}，扫描压缩包={options.ScanZipFiles}");
 
             foreach (var path in allPaths)
@@ -272,7 +272,7 @@ namespace MyTool.FileSearchCode
             watch.Stop();
             result.ElapsedTime = watch.Elapsed;
 
-            Log($"[任务完成] 匹配总数={result.TotalMatchCount}，扫描文件={result.TotalFileScanned}，压缩包={result.TotalZipScanned}，耗时={result.ElapsedTime.TotalSeconds:F2}s");
+            Log($"[任务完成] 匹配总数={result.TotalMatchCount}，扫描文件={result.TotalFileScanned}，压缩包={result.TotalZipScanned}，耗时={result.ElapsedTime.TotalSeconds:F2}s",true);
 
             return result;
         }
@@ -406,13 +406,13 @@ namespace MyTool.FileSearchCode
                         int matchCount = SearchInZipEntry(zipPath, entry, options, result);
                         if (matchCount > 0)
                         {
-                            Log($"        [!] 压缩包内发现 {matchCount} 处匹配 -> {entry.FullName}");
+                            //Log($"        [!] 压缩包内发现 {matchCount} 处匹配 -> {entry.FullName}");
                             IncrementDict(folderMatchMap, folder, matchCount);
                         }
                     }
 
-                    string skippedInfo = skippedEntries > 0 ? $"，跳过 {skippedEntries} 个非文本条目" : string.Empty;
-                    Log($"        [压缩包统计] 共 {totalEntries} 条目，已扫描 {processedEntries} 个文本文件{skippedInfo}");
+                    //string skippedInfo = skippedEntries > 0 ? $"，跳过 {skippedEntries} 个非文本条目" : string.Empty;
+                    //Log($"        [压缩包统计] 共 {totalEntries} 条目，已扫描 {processedEntries} 个文本文件{skippedInfo}");
                 }
             }
             catch (Exception ex)
@@ -950,10 +950,10 @@ namespace MyTool.FileSearchCode
         /// 受 SearchOptions.EnableConsoleLog 控制：=false 时不再输出进度日志（只留错误 + 最终报告）
         /// </summary>
         /// <param name="message">日志内容</param>
-        private void Log(string message)
+        private void Log(string message,bool EnableConsole = false)
         {
             // EnableConsoleLog 默认 true；当 options 未绑定或开关为 true 时才输出进度日志
-            if (_currentOptions != null && !_currentOptions.EnableConsoleLog)
+            if (_currentOptions != null && !_currentOptions.EnableConsoleLog && !EnableConsole)
                 return;
             Console.WriteLine($"[{DateTime.Now:HH:mm:ss.fff}] {message}");
         }

@@ -4,7 +4,7 @@ using Microsoft.Data.Sqlite;
 namespace MyTool.DBOperator;
 
 /// <summary>
-/// SQLite 数据库操作类。
+/// SQLite 数据库操作类。- 尝试查询数据表中是否存在按照配置字段唯一索引
 /// SQLite 单条命令默认有 100 万字符上限（SQLITE_MAX_SQL_LENGTH），
 /// 把整个 .sql 文件一次性塞进一个 Command 执行会报 "SQL too long"。
 /// 本类会自动把脚本拆成单条语句、放进同一个事务里逐条执行，既不超长、速度也快。

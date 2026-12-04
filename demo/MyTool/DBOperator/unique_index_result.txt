@@ -1,0 +1,2 @@
+# 表名	唯一索引(null 或 #字段,字段)	匹配尝试历史
+EES_EAP_KGD_CARRIERRECORD	#LOT_ID	LOT_ID
