@@ -1,4 +1,4 @@
-﻿﻿﻿﻿﻿using System.Diagnostics;
+﻿﻿using System.Diagnostics;
 using MyTool.DBOperator;
 using MyTool.FileSearchCode;
 using MyTool.UrlGet;
@@ -67,7 +67,7 @@ Console.WriteLine("Hello, World!");
 #endregion
 #endif
 
-#if false
+#if true
 #region 从共享文件夹拉取日志到本地（zip/txt）+ 本地搜索
 
 // 批量拉取示例：填写服务器名称列表 + 日期范围，可修改子目录/远端根目录，一次拉取多个内容
@@ -75,9 +75,9 @@ Console.WriteLine("Hello, World!");
 var puller = new SharePuller();
 var batchPull = puller.BatchPull(new BatchPullParam
 {
-   Hosts = new List<string> { "csj-mp-ees105"}, // 服务器名称列表（会变动）
-   StartDate = new DateTime(2026, 12, 02),   // 起始日期（含）
-   EndDate = new DateTime(2026, 12, 03),     // 结束日期（含）
+   Hosts = new List<string> { "csj-mp-ees100"}, // 服务器名称列表（会变动）
+   StartDate = new DateTime(2026, 12, 14),   // 起始日期（含）
+   EndDate = new DateTime(2026, 12, 15),     // 结束日期（含）
    SubFolder = "SEE",                        // 修改子目录（默认 SEE）
    RemoteRoot = @"\\autosys_log.ad.shared\AutoSys_Log\RMSE3_Log", // 修改远端根目录
    LocalRoot = @"C:\Achong\M\Project\GitHub\Demo\demo\MyTool\FileSearchCode\share_cache",
@@ -125,7 +125,7 @@ var psi = new ProcessStartInfo
     UseShellExecute = false,
     WorkingDirectory = Path.GetDirectoryName(scriptPath)!
 };
-Console.WriteLine($"调用分析文件: python \"{scriptPath}\" \"{reportCsv}\"");
+Console.WriteLine($"调用分析文件: py \"{scriptPath}\" \"{reportCsv}\"");
 using (var proc = Process.Start(psi))
 {
     proc?.WaitForExit();
@@ -168,7 +168,7 @@ Console.WriteLine($"报告已导出: {reportCsv}");
 #endregion
 #endif
 
-#if true
+#if false
 #region Oracle 无主键表唯一索引探测（生产库：低并发 + 每条 SQL 前睡眠限流）
 // 自动化人工排查：查字段 → 关键词模糊匹配候选字段 → 单字段 → 两字段 → 三字段逐组合验证唯一性
 // 输出格式（TAB 分割）：表名	唯一索引(null 或 #字段,字段)	匹配尝试历史
